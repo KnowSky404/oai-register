@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-from core.logger import LOGGER
+from .logger import LOGGER
 
 
 SUCCESS_LOGIN = {
@@ -98,14 +98,18 @@ def run_demo_server(host: str = "127.0.0.1", port: int = 18080) -> None:
         server.server_close()
 
 
-def _parse_args() -> argparse.Namespace:
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the demo mock API server.")
     parser.add_argument("--host", default="127.0.0.1", help="Bind host")
     parser.add_argument("--port", default=18080, type=int, help="Bind port")
     return parser.parse_args()
 
 
-if __name__ == "__main__":
-    args = _parse_args()
+def main() -> None:
+    args = parse_args()
     run_demo_server(host=args.host, port=args.port)
+
+
+if __name__ == "__main__":
+    main()
 

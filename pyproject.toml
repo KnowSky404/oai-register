@@ -13,6 +13,9 @@ dependencies = [
   "requests>=2.32.0",
 ]
 
+[project.scripts]
+api-test-mock = "oai_register_api_tests.mock_api:main"
+
 [dependency-groups]
 dev = [
   "pytest>=8.2.0",

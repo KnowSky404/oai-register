@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-from core.mock_api import _parse_args, run_demo_server
+from oai_register_api_tests.mock_api import main
 
 
 if __name__ == "__main__":
-    args = _parse_args()
-    run_demo_server(host=args.host, port=args.port)
-
+    main()

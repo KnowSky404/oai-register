@@ -8,7 +8,7 @@ import requests
 from requests import Response, Session
 from requests.adapters import BaseAdapter
 
-from core.mock_api import handle_mock_request
+from .mock_api import handle_mock_request
 
 
 class MockApiAdapter(BaseAdapter):

@@ -7,8 +7,8 @@ from requests import Response, Session
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from config.settings import get_settings
-from core.logger import LOGGER
+from .logger import LOGGER
+from .settings import get_settings
 
 
 class ApiClient:

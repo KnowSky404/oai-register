@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from core.client import ApiClient
-from core.mock_adapter import build_mock_session
+from oai_register_api_tests import ApiClient
+from oai_register_api_tests.mock_adapter import build_mock_session
 
 
 @pytest.fixture

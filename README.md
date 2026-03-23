@@ -18,13 +18,13 @@
 
 ## 目录说明
 
-- `config/`：环境配置与参数读取
-- `core/`：公共请求客户端、日志、数据加载、示例 mock 服务
+- `src/oai_register_api_tests/`：项目主包，包含配置、请求客户端、日志、mock 服务和通用工具
 - `tests/`：pytest 用例与测试数据
 - `perf/`：Locust 压测入口
 - `scripts/`：本地调试脚本
 - `logs/`：运行日志输出目录
 - `reports/`：测试报告输出目录
+- `.github/workflows/ci.yml`：基于 `uv` 的 CI 流程
 
 ## 快速开始
 
@@ -65,6 +65,12 @@ uv run pytest -m stability
 启动本地 mock API 服务：
 
 ```bash
+uv run api-test-mock
+```
+
+兼容脚本入口：
+
+```bash
 uv run python scripts/mock_api_server.py
 ```
 
@@ -89,9 +95,18 @@ uv lock
 uv sync
 ```
 
+## CI
+
+仓库已提供 [`.github/workflows/ci.yml`](/root/Clouds/oai-register/.github/workflows/ci.yml#L1)，默认会执行：
+
+- `uv lock --check`
+- `uv sync --locked`
+- `uv run pytest`
+- `uv build`
+
 ## 落地建议
 
-- 把 `core/mock_api.py` 里的示例接口替换成你的真实业务接口
+- 把 `src/oai_register_api_tests/mock_api.py` 里的示例接口替换成你的真实业务接口
 - 把 `tests/data/` 下的示例数据扩展成真实测试集
 - 把认证信息放到 `.env` 或 CI Secret，不要硬编码
 - 使用 `uv add` 维护依赖，避免混用 `pip install`

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from core.data_loader import load_json
+from oai_register_api_tests.data_loader import load_json
 
 
 LOGIN_CASES = load_json("tests/data/login_cases.json")
@@ -23,4 +23,3 @@ def test_login_api(api_client, case_data) -> None:
     assert payload["message"] == case_data["expected_message"], (
         "Login API message should remain stable for automated assertions"
     )
-

@@ -1,12 +1,8 @@
 from __future__ import annotations
 
 import logging
-from pathlib import Path
 
-
-ROOT_DIR = Path(__file__).resolve().parents[1]
-LOG_DIR = ROOT_DIR / "logs"
-LOG_FILE = LOG_DIR / "api-test.log"
+from .paths import LOG_DIR, LOG_FILE
 
 
 def setup_logger(name: str = "api_test") -> logging.Logger:
