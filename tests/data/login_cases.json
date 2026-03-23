@@ -1,0 +1,23 @@
+[
+  {
+    "name": "valid credentials",
+    "payload": {
+      "username": "test01",
+      "password": "123456"
+    },
+    "expected_status": 200,
+    "expected_code": 0,
+    "expected_message": "success"
+  },
+  {
+    "name": "invalid password",
+    "payload": {
+      "username": "test01",
+      "password": "bad-password"
+    },
+    "expected_status": 401,
+    "expected_code": 1001,
+    "expected_message": "invalid credentials"
+  }
+]
+

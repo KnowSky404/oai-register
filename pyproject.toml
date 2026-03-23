@@ -1,0 +1,35 @@
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "oai-register-api-tests"
+version = "0.1.0"
+description = "Python API testing skeleton for automation, stability, and performance checks."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "python-dotenv>=1.0.1",
+  "requests>=2.32.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.2.0",
+]
+perf = [
+  "locust>=2.37.0",
+]
+report = [
+  "allure-pytest>=2.13.5",
+]
+parallel = [
+  "pytest-xdist>=3.6.1",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.build-backend]
+module-name = "oai_register_api_tests"
+module-root = "src"
