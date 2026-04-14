@@ -18,7 +18,7 @@ api-test-mock = "oai_register_api_tests.mock_api:main"
 
 [dependency-groups]
 dev = [
-  "pytest>=8.2.0",
+  "pytest>=9.0.3",
 ]
 perf = [
   "locust>=2.37.0",
